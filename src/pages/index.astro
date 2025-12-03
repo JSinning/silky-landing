@@ -1,6 +1,7 @@
 ---
-import Main from '../components/Main.astro';
-import Layout from '../layouts/Layout.astro';
+import FolatAButton from "../components/FolatAButton.astro";
+import Main from "../components/Main.astro";
+import Layout from "../layouts/Layout.astro";
 
 // Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
 // Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
@@ -8,4 +9,69 @@ import Layout from '../layouts/Layout.astro';
 
 <Layout>
 	<Main />
+	<!-- Contenido 1 -->
+
+	<div
+		class="reveal w-full max-w-4xl mx-auto bg-white/10 backdrop-blur-sm p-6 sm:p-8 rounded-2xl shadow-lg text-center mt-10"
+	>
+		<h3
+			class="text-2xl sm:text-3xl font-bold font-delicious mb-4 text-[#7E60BF]"
+		>
+			¿Quiénes somos?
+		</h3>
+
+		<p class="text-white leading-relaxed text-base sm:text-lg">
+			En Silky encontrarás diversos productos para ti como bolsos,
+			stickers, papelería, accesorios, peluches, ¡todo lo que te puedas
+			imaginar!, llevamos desde 2020 compartiendo momentos con ustedes.
+		</p>
+	</div>
+
+	<!-- Contenido 2  -->
+
+	<div
+		class="reveal w-full max-w-4xl mx-auto bg-white/10 backdrop-blur-sm p-6 sm:p-8 rounded-2xl shadow-lg text-center mt-4"
+	>
+		<h3
+			class="text-2xl sm:text-3xl font-bold font-delicious mb-4 text-[#7E60BF]"
+		>
+			Mascota
+		</h3>
+
+		<div class="flex justify-center">
+			<img
+				src="../images/silkypet.png"
+				alt="logo"
+				class="h-40 w-auto animate-wobble-delay-10s"
+			/>
+		</div>
+	</div>
+
+	<!-- Contenido 3 -->
+
+	
+
+	<FolatAButton />
 </Layout>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const elements = document.querySelectorAll(".reveal");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          } else {
+            entry.target.classList.remove("visible");
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+  });
+</script>
