@@ -12,14 +12,24 @@ import "leaflet/dist/leaflet.css";
 <script>
     import L from "leaflet";
 
+    const silkyIcon = L.icon({
+        iconUrl: "images/marker.png",
+        iconSize: [40, 40], // tamaño del ícono
+        iconAnchor: [20, 40], // punto que toca el mapa
+        popupAnchor: [0, -40], // popup arriba del ícono
+    });
+
     if (typeof window !== "undefined") {
-        const map = L.map("map").setView([8.75458868458281, -75.87513775769018], 13);
+        const map = L.map("map").setView(
+            [8.75458868458281, -75.87513775769018],
+            13,
+        );
 
         L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
             /* attribution: "&copy; OpenStreetMap contributors", */
         }).addTo(map);
 
-        L.marker([8.75458868458281, -75.87513775769018])
+        L.marker([8.75458868458281, -75.87513775769018],  { icon: silkyIcon })
             .addTo(map)
             .bindPopup("silky")
             .openPopup();
